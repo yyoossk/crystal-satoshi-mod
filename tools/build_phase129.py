@@ -2,8 +2,8 @@
 """Phase 129 (2026-11-26):
  1. Dragon's Den: the elder gives Dratini again, as in Crystal (phase 60 had made it Larvitar).  With Dratini, the
     elder's quiz reward (Extreme Speed when every answer was right) works again.
- 2. Larvitar instead: a Goldenrod Game Corner prize (the 800-coin Lv 15 slot, phase 60's Phanpy; Phanpy is wild on
-    Johto's routes).  Wild Larvitar at Mt. Silver stays as in Crystal.
+ 2. Larvitar instead: wild in Mt. Mortar B1F (before the Johto League), morning / day / night, in the 4% and 1% slots
+    (phase 60's Furret, Lv 18) as Lv 17 / 18.  Wild Larvitar at Mt. Silver stays as in Crystal.
 usage: build_phase129.py IN.gbc OUT.gbc OUT.ips
 """
 import os, sys
@@ -11,10 +11,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from jpchar import encode
 
-DRATINI, LARVITAR, PHANPY = 0x93, 0xF6, 0xE7
+DRATINI, LARVITAR = 0x93, 0xF6
 ELDER_GIVEPOKE = 0x714F1
-PRIZE_SCRIPT = (0x15, 0x62DF, 0x6305)
-PRIZE_MENU = 0x56340
+WILD_BANK, JOHTO_GRASS = 0x0A, 0x660C
+MORTAR_B1F = (3, 60)
+FURRET = 0xA2
 
 
 def e(s): return encode(s).rstrip(b'\x50')
@@ -33,16 +34,16 @@ def main():
     while i >= 0: rom[s0 + i:s0 + i + len(ka)] = kb; k += 1; i = blob.find(ka, i + 1)
     assert k == 2, k
     log.append('Dragon\'s Den elder: Dratini again (givepoke %X, %d texts)' % (o, k))
-    # 2. Goldenrod Game Corner: Phanpy -> Larvitar
-    b, a0, a1 = PRIZE_SCRIPT; k = 0
-    for p in range(fo(b, a0), fo(b, a1) + 1):
-        if rom[p] == 0x40 and rom[p + 1] == PHANPY and rom[p + 2] == 0: rom[p + 1] = LARVITAR; k += 1
-        if rom[p] == 0x2D and rom[p + 1] == PHANPY: rom[p + 1] = LARVITAR; k += 1
-    assert k == 2, k
-    old = e('ゴマゾウ　'); new = e('ヨーギラス'); assert len(old) == len(new)
-    i = rom.find(old, PRIZE_MENU, PRIZE_MENU + 0x40); assert i > 0
-    rom[i:i + len(old)] = new
-    log.append('Goldenrod Game Corner: Larvitar (Lv 15, 800 coins) instead of Phanpy')
+    # 2. Mt. Mortar B1F: Larvitar in slots 6 / 7 of each time of day
+    o = fo(WILD_BANK, JOHTO_GRASS)
+    while rom[o] != 0xFF and (rom[o], rom[o + 1]) != MORTAR_B1F: o += 47
+    assert (rom[o], rom[o + 1]) == MORTAR_B1F
+    for t in range(3):
+        for slot, lv in ((5, 17), (6, 18)):
+            p = o + 5 + 2 * (7 * t + slot)
+            assert rom[p + 1] == FURRET, (t, slot, rom[p:p + 2].hex())
+            rom[p] = lv; rom[p + 1] = LARVITAR
+    log.append('Mt. Mortar B1F: wild Larvitar Lv 17 (4%%) / 18 (1%%), %02X:%04X' % (WILD_BANK, 0x4000 + o % 0x4000))
     fix_checksum(rom)
     open(outrom, 'wb').write(rom)
     o2 = orig + bytes(len(rom) - len(orig))
