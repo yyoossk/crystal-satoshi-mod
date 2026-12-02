@@ -129,6 +129,7 @@ python3 build_phase129.py ../build/p128.gbc ../build/p129.gbc ../build/p129.ips 
 python3 build_phase130.py ../build/p129.gbc ../build/p130.gbc ../build/p130.ips   # ポケモンセンターで回復したら下を向く、せっていに「かいふく アニメ」（プリントのこさの行）
 python3 build_phase131.py ../build/p130.gbc ../build/p131.gbc ../build/p131.ips   # 報告の直し（みさきのこや・ハナダジム・案内人・バッジの一覧・ポケモンの向き・化石の人）、カントーのわざマシンのボールを初代のわざに
 python3 build_phase132.py ../build/p131.gbc ../build/p132.gbc ../build/p132.ips   # 報告の直し（マップのポケモンの絵と向き・シェフ・ゲートの階段・屋根の色・交換・状態の色・縦の技の演出・トレーナーのわざ・ジムのわざマシン・でんきやのおやじ）
-cp ../build/p132.gbc "../build/クリスタル_サトシMOD.gbc"
+python3 build_phase133.py ../build/p132.gbc ../build/p133.gbc ../build/p133.ips   # 報告の直し（レベルアップの箱と状態の重なり・はねるの境目の線）
+cp ../build/p133.gbc "../build/クリスタル_サトシMOD.gbc"
 python3 -c "import zlib,sys;print('CRC32 %08X' % zlib.crc32(open(sys.argv[1],'rb').read()))" "../build/クリスタル_サトシMOD.gbc"
-python3 build_mbc5.py ../build/p132.gbc ../build/p132_mbc5.gbc ../build/p132_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
+python3 build_mbc5.py ../build/p133.gbc ../build/p133_mbc5.gbc ../build/p133_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
