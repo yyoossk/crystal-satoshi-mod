@@ -131,6 +131,7 @@ python3 build_phase131.py ../build/p130.gbc ../build/p131.gbc ../build/p131.ips 
 python3 build_phase132.py ../build/p131.gbc ../build/p132.gbc ../build/p132.ips   # 報告の直し（マップのポケモンの絵と向き・シェフ・ゲートの階段・屋根の色・交換・状態の色・縦の技の演出・トレーナーのわざ・ジムのわざマシン・でんきやのおやじ）
 python3 build_phase133.py ../build/p132.gbc ../build/p133.gbc ../build/p133.ips   # 報告の直し（レベルアップの箱と状態の重なり・はねるの境目の線）
 python3 build_phase134.py ../build/p133.gbc ../build/p134.gbc ../build/p134.ips   # 報告の直し（サントアンヌ号の階段と客室・カビゴン・ジムリーダーのセリフ・ジョウトに行く前のバッジとポケギア・あなをほる）
-cp ../build/p134.gbc "../build/クリスタル_サトシMOD.gbc"
+python3 build_phase135.py ../build/p134.gbc ../build/p135.gbc ../build/p135.ips   # 報告の直し（町の色・人物の絵・タマムシのイベントとデパート・アジト・あなをほる・カスミのセリフ）
+cp ../build/p135.gbc "../build/クリスタル_サトシMOD.gbc"
 python3 -c "import zlib,sys;print('CRC32 %08X' % zlib.crc32(open(sys.argv[1],'rb').read()))" "../build/クリスタル_サトシMOD.gbc"
-python3 build_mbc5.py ../build/p134.gbc ../build/p134_mbc5.gbc ../build/p134_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
+python3 build_mbc5.py ../build/p135.gbc ../build/p135_mbc5.gbc ../build/p135_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
