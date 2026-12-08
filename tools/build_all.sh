@@ -133,6 +133,7 @@ python3 build_phase133.py ../build/p132.gbc ../build/p133.gbc ../build/p133.ips 
 python3 build_phase134.py ../build/p133.gbc ../build/p134.gbc ../build/p134.ips   # 報告の直し（サントアンヌ号の階段と客室・カビゴン・ジムリーダーのセリフ・ジョウトに行く前のバッジとポケギア・あなをほる）
 python3 build_phase135.py ../build/p134.gbc ../build/p135.gbc ../build/p135.ips   # 報告の直し（町の色・人物の絵・タマムシのイベントとデパート・アジト・あなをほる・カスミのセリフ）
 python3 build_phase136.py ../build/p135.gbc ../build/p136.gbc ../build/p136.ips   # ピカチュウ版の追加（アジトのサカキのペルシアン・トキワの森のトレーナー2人）
-cp ../build/p136.gbc "../build/クリスタル_サトシMOD.gbc"
+python3 build_phase137.py ../build/p136.gbc ../build/p137.gbc ../build/p137.ips   # 報告の直し（シオンタウンとタワーの曲・タワーのシゲル・かくとう道場・ボックス整理の連れ歩き・リュックの並び替え・アイコン・旅館のこども・矢印パネル）
+cp ../build/p137.gbc "../build/クリスタル_サトシMOD.gbc"
 python3 -c "import zlib,sys;print('CRC32 %08X' % zlib.crc32(open(sys.argv[1],'rb').read()))" "../build/クリスタル_サトシMOD.gbc"
-python3 build_mbc5.py ../build/p136.gbc ../build/p136_mbc5.gbc ../build/p136_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
+python3 build_mbc5.py ../build/p137.gbc ../build/p137_mbc5.gbc ../build/p137_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
