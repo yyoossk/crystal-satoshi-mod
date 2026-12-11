@@ -137,6 +137,7 @@ python3 build_phase137.py ../build/p136.gbc ../build/p137.gbc ../build/p137.ips 
 python3 build_phase138.py ../build/p137.gbc ../build/p138.gbc ../build/p138.ips   # 報告の直し（ポケモンタワーのムサシとコジロウ・フジ老人・落とし物・結界、ポケモンセンターの回復、コインの音、矢印パネルの連れ歩き、かくとう道場）
 python3 build_phase139.py ../build/p138.gbc ../build/p139.gbc ../build/p139.ips   # 報告の直し（ふえの音・15番道路の双眼鏡と助手・23番道路の守衛・連れ歩き（回復とシゲル）・図鑑の表示・22番道路のゲート）
 python3 build_phase140.py ../build/p139.gbc ../build/p140.gbc ../build/p140.ips   # 報告の直し（サファリの入口・19番道路の家と人の位置・セキチクのポケモンセンターの女の子・ジムの像）
-cp ../build/p140.gbc "../build/クリスタル_サトシMOD.gbc"
+python3 build_phase141.py ../build/p140.gbc ../build/p141.gbc ../build/p141.ips   # 報告の直し（トレーナー戦のあとに固まる（フラグの場所）・サイクリングロード・22番道路のゲート・地名の窓・道場の図鑑・わざの倍率といりょく・サファリゾーン）
+cp ../build/p141.gbc "../build/クリスタル_サトシMOD.gbc"
 python3 -c "import zlib,sys;print('CRC32 %08X' % zlib.crc32(open(sys.argv[1],'rb').read()))" "../build/クリスタル_サトシMOD.gbc"
-python3 build_mbc5.py ../build/p140.gbc ../build/p140_mbc5.gbc ../build/p140_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
+python3 build_mbc5.py ../build/p141.gbc ../build/p141_mbc5.gbc ../build/p141_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
