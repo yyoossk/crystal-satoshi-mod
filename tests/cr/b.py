@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'play')
+from bot import *
+rom=make_test_rom(SC+'/build/'+sys.argv[1]+'.gbc')
+tag=sys.argv[3]; ox,oy=int(sys.argv[4]),int(sys.argv[5])
+b=Bot(sav='/tmp/cr/'+sys.argv[2]+'.sav', out='/tmp/cr/'+tag)
+b.wait(400)
+for i in range(8): b.press('A',90)
+b.wait(200); b.shot('cont'); print('at', b.where(), flush=True); b.bank1(); print('DA5A..5E', b.peek(0xDA5A,5), flush=True)
+if len(sys.argv)>6: b.press('S',60); exec(open('/tmp/cr/save.py').read())
+b.g.rec('/tmp/cr/'+tag)
+r=b.talk_to(ox,oy,n=60)
+b.wait(300); b.shot('after'); 
+for i in range(6): b.press('A',60); b.shot('a')
+b.g.stop()
+print('after', b.where(), b.pc(), b.peek(0xD25E)[0], flush=True)

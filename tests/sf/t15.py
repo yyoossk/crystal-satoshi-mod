@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,'/home/claude/w/play')
+import bot
+rom=bot.make_test_rom(sys.argv[1])
+b=bot.Bot(state='/home/claude/w/play/pt_s11a.st', out='/tmp/sf/'+sys.argv[2], rom=rom)
+b.warp((17,5),20,32); b.settle(); b.shot('fuchsia')
+for i in range(4): b.step('D')
+print('r19 top', b.where())
+b.goto(5,10); print('r19', b.where()); b.shot('door')
+b.g.press('U',10,10); b.wait(60); print('in', b.where()); b.shot('house')
+b.goto(2,5); b.face('U'); b.press('A',60); b.shot('dude1'); b.press('A',60); b.shot('dude2'); b.press('A',40)
+b.goto(3,1); print('poster at', b.where()); b.face('U'); b.press('A',60); b.shot('poster1'); b.press('A',60); b.shot('poster2'); b.press('A',40)
+b.goto(2,7); b.g.press('D',10,10); b.wait(80); print('out', b.where()); b.shot('out')
+b.goto(13,1); b.g.press('U',10,10); b.wait(40); b.g.press('U',10,10); b.wait(60); print('north', b.where()); b.shot('north')

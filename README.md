@@ -10,7 +10,10 @@
   out/     ピカチュウフルカラーから取り出したタイルセット・ゆうれいの絵・空きフラグ表
   kit151/・kitgs/・kitev/  第57・61・62弾で使うキット
   kitfx/   第64弾で使う「クリスタル追加機能キット（全機能・60fps・バグ修正）」（この MOD に合わせて直したもの。直した所は「この MOD：」）
-  play/    動作確認用のスクリプト
+  play/    動作確認用のスクリプト（bot.py・hon.py・新しいゲームを始める ng2.py など）
+  sameboy-harness/  動作確認に使う SameBoy ハーネス（gbrec・gblink のソースと Python の道具。gbrec_lt.c は戦闘の録画用）
+  tests/   直すたびに使った確かめ用のスクリプト（フォルダは作業したときの名前のまま。中のパスは作業した環境のものなので、使うときは合わせる）
+  run/release/jpzip.py  リリースの zip（日本語のファイル名が壊れない形）を作る道具
   ※ 第64弾から ROM は 4MB（MBC30）。キットのバンク $60〜$7B は $80〜$9B に ずらして いる
 
 ■ 自分で用意するもの（著作物のため入っていません）
@@ -27,3 +30,11 @@
 ■ ビルド
   Python 3 を入れて、
     bash tools/build_all.sh
+
+■ 動作確認の環境を作る
+    ./sameboy-harness/setup.sh build
+  （GitHub から SameBoy と rgbds を取ってきて bin/ を作る。Pillow と numpy も使う）
+
+■ リリース用のファイルを作る
+    python3 tools/make_release.py 144        （最後の弾の番号。build/p144.gbc と build/p144_mbc5.gbc から IPS を作り、当て直して確かめ、CRC32・SHA-1 を出す）
+    cd run/release && python3 jpzip.py OUT.zip . "ポケットモンスター クリスタル カントー＆ジョウト"

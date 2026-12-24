@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'/home/claude/w/play')
+import bot
+rom=bot.make_test_rom('/home/claude/w/build/p139.gbc')
+b=bot.Bot(state='/home/claude/w/play/pt_s11a.st', out='/tmp/sf/t6', rom=rom)
+b.warp((17,5),26,27); b.settle()
+for i in range(30): b.g.poke(0xFF94,12); b.wait(4)
+b.warp((17,5),26,27); b.settle()
+b.shot('fu')
+b.warp((6,5),12,6); b.settle(); b.shot('r19')
+b.warp((6,5),3,7); b.settle(); b.shot('r19l')

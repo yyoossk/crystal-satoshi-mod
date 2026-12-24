@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,'/home/claude/w/play')
+import bot
+rom=bot.make_test_rom(sys.argv[1])
+b=bot.Bot(state='/home/claude/w/play/pt_s11a.st', out='/tmp/sf/'+sys.argv[2], rom=rom)
+b.warp((17,5),18,6); b.settle()
+b.bank1(); b.g.poke(0xDA5E, 0xE0); b.wait(5); b.bank1(); print('poked', hex(b.peek(0xDA5E)[0]), hex(b.peek(0xDA5C)[0]))
+# save
+b.press('S',40); b.shot('menu')
+for i in range(6): b.press("D",15)
+b.shot('menu2'); b.press('A',80); b.shot('q')
+for i in range(8): b.press('A',90); b.shot('s%d'%i)
+b.wait(200)
+b.g.reset(); b.wait(400)
+for i in range(10): b.press('A',90); b.shot('t%d'%i)
+b.wait(200); b.bank1(); print('after continue', b.where(), hex(b.peek(0xDA5E)[0]), hex(b.peek(0xDA5C)[0]))
+b.shot('cont')
+if b.where()[0]==(17,5):
+    for i in range(3): b.step('U')
+    for i in range(3): b.g.press('U',10,10); b.wait(30)
+    b.wait(80); b.shot('gate'); print(b.where())

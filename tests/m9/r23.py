@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0,'/home/claude/w/play')
+from bot import *
+import hon as H
+rom=sys.argv[1]; tag=sys.argv[2]
+make_test_rom(rom)
+b=Bot(state='/home/claude/w/play/pt_s11a.st', out='/tmp/m9/'+tag); b.fs=[]
+b.bank1(); b.g.poke(0xD84B,255)
+H.warp_to(b,'Route23',7,138); b.wait(60); b.step('L'); b.wait(30); b.step('L'); b.wait(30); print('afterL',b.where()); print('at',b.where(),flush=True)
+print('scene',b.peek(0xDA5F,1))
+for i in range(5):
+    b.step('U'); b.wait(40); print(i,b.where(),flush=True); b.shot('u%d'%i)
+b.wait(60); b.shot('end')
