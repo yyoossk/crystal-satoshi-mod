@@ -141,6 +141,7 @@ python3 build_phase141.py ../build/p140.gbc ../build/p141.gbc ../build/p141.ips 
 python3 build_phase142.py ../build/p141.gbc ../build/p142.gbc ../build/p142.ips   # 報告の直し（ゲートの位置・シルフカンパニー・道場・おじいさん・サファリの夜・図鑑の進化先・バッジ・アイコン・かげぶんしん）
 python3 build_phase143.py ../build/p142.gbc ../build/p143.gbc ../build/p143.ips   # ジョウトの進化はジョウトから・ゲームコーナーの景品を初代に・なみのりの絵を青く
 python3 build_phase144.py ../build/p143.gbc ../build/p144.gbc ../build/p144.ips   # 報告の直し（シルフカンパニー・ものまねむすめの家・バッジの絵・セキチクのラプラス・状態の表示・人の多い部屋の重さ）
-cp ../build/p144.gbc "../build/クリスタル_サトシMOD.gbc"
+python3 build_phase145.py ../build/p144.gbc ../build/p145.gbc ../build/p145.ips   # 殿堂入り後の直し（ニビのぎんいろのはねのおじいさん・グレンジムのカツラの再戦・23ばんどうろのバッジ係）
+cp ../build/p145.gbc "../build/クリスタル_サトシMOD.gbc"
 python3 -c "import zlib,sys;print('CRC32 %08X' % zlib.crc32(open(sys.argv[1],'rb').read()))" "../build/クリスタル_サトシMOD.gbc"
-python3 build_mbc5.py ../build/p144.gbc ../build/p144_mbc5.gbc ../build/p144_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
+python3 build_mbc5.py ../build/p145.gbc ../build/p145_mbc5.gbc ../build/p145_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
