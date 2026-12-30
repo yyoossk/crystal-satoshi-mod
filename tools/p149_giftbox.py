@@ -18,7 +18,9 @@
     Celadon Mansion Eevee (phase 135, 94:6297) -> on "no room" 「てもちも ボックスも いっぱいで うけとれない！」, and
     the fossil / the Eevee stays for later.  The Celadon Eevee also had phase 57's bug again: "givepoke / iffalse"
     took the "not given" way when the Eevee went to the party (wScriptVar 0), so the ball stayed and gave another
-    Eevee each time; now wScriptVar 2 is the only "not given".
+    Eevee each time (and phase 135's script had left out phase 57's count of three: to the box, the ball went away
+    after the first); now wScriptVar 2 is the only "not given", and a given Eevee goes on to phase 57's count
+    (47:733C: the ball goes away after the third).
  5. Phases 57 / 58's result routine (47:736C, 47:75FC: Lapras, the Magikarp seller, the Dojo, the Kanto starters)
     shows the same 「てもちも ボックスも いっぱいで うけとれない！」 when the party and the box are full (it was silent).
  6. Prof. Elm's three balls (1B:6288 / 62CA / 6306; phase 61 gives all three starters at once): when the party and
@@ -40,6 +42,7 @@ PRECHECK = [(0x15, 0x4B9C), (0x15, 0x62BD), (0x15, 0x62E6), (0x15, 0x630F), (0x1
 TOGEPI = (0x18, 0x6742)                      # giveegg TOGEPI, 5 / getstring 6784, 1 / scall 6788 / setevent
 FOSSILS = [(0x63, 0x44AA), (0x63, 0x44C4), (0x63, 0x44DE)]
 EEVEE = (0x94, 0x6297)                       # givepoke EEVEE, 25 / iffalse ev_f (62A6) / closetext (629F) ...
+EEVEE_COUNT = (0x47, 0x733C)                 # phase 57's three Eevees: flags $A00 / $A01, then disappear 3 / setevent $9CC
 RESULT = [(0x47, 0x736C), (0x47, 0x75FC)]
 RESULT_BYTES = bytes.fromhex('faddc2fe023e0028013ceaddc2c9')
 BALLS = [(0x1B, 0x6288), (0x1B, 0x62CA), (0x1B, 0x6306)]
@@ -86,6 +89,7 @@ def apply(rom, log):
         o = fo(b, a); assert rom[o] == 0x2D and rom[o + 2:o + 5] == bytes([30, 0, 0]) and rom[o + 5] == 0x32, rom[o:o + 8].hex()
         fossil_sp.append(rom[o + 1])
     expect(rom, *EEVEE, '2d8519000008a66249'); expect(rom, 0x94, 0x62A6, '4990')
+    expect(rom, *EEVEE_COUNT, '31000a09467333000a9031010a09507333010a906d0333cc0990')
     for b, a in RESULT: expect(rom, b, a, RESULT_BYTES.hex())
     for b, a in BALLS: expect(rom, b, a, BALL_HEAD.hex())
     expect(rom, *ELM_FULL, '0082'); o = fo(*ELM_FULL); assert rom[o - 1] == 0x57
@@ -125,7 +129,7 @@ def apply(rom, log):
     a.label('fof'); a.writetext('full'); a.waitbutton(); a.closetext(); a.db(ENDALL)
     # Celadon Mansion Eevee
     eb, ea = EEVEE
-    a.label('eev'); a.givepoke(0x85, 25); a.ifequal(2, 'eevf'); a.farsjump(eb, ea + 8)
+    a.label('eev'); a.givepoke(0x85, 25); a.ifequal(2, 'eevf'); a.closetext(); a.farsjump(*EEVEE_COUNT)
     a.label('eevf'); a.writetext('full'); a.waitbutton(); a.farsjump(eb, 0x62A6)
     # Elm's balls
     for k, (bb, ba) in enumerate(BALLS):
