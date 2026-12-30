@@ -145,6 +145,7 @@ python3 build_phase145.py ../build/p144.gbc ../build/p145.gbc ../build/p145.ips 
 python3 build_phase146.py ../build/p145.gbc ../build/p146.gbc ../build/p146.ips   # ジョウトに着いたあとのカントー（クリスタルの配る人・交換の人・会長のふしぎなアメ）
 python3 build_phase147.py ../build/p146.gbc ../build/p147.gbc ../build/p147.ips   # 発電所の所長（でんじほう）・トレーナーハウスの受付・食堂のたべのこし・25番道路のケビン
 python3 build_phase148.py ../build/p147.gbc ../build/p148.gbc ../build/p148.ips   # 戦闘中の「はい・いいえ」の「はい」の文字化け・わざを忘れさせる一覧の枠（状態の欄の属性）
-cp ../build/p148.gbc "../build/クリスタル_サトシMOD.gbc"
+python3 build_phase149.py ../build/p148.gbc ../build/p149.gbc ../build/p149.ips   # もらうポケモン・タマゴを手持ちがいっぱいのときボックスへ（化石・タマムシのイーブイ・ウツギのボールも）
+cp ../build/p149.gbc "../build/クリスタル_サトシMOD.gbc"
 python3 -c "import zlib,sys;print('CRC32 %08X' % zlib.crc32(open(sys.argv[1],'rb').read()))" "../build/クリスタル_サトシMOD.gbc"
-python3 build_mbc5.py ../build/p148.gbc ../build/p148_mbc5.gbc ../build/p148_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
+python3 build_mbc5.py ../build/p149.gbc ../build/p149_mbc5.gbc ../build/p149_mbc5.ips   # 時計機能なし版（MBC5・時計は遊んだ時間で進む）
