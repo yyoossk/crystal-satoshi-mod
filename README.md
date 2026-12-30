@@ -33,6 +33,7 @@
 
 ■ 動作確認の環境を作る
     ./sameboy-harness/setup.sh build
+    sh tools/setup_paths.sh      （play/ と tests/ のスクリプトは作業場所を古い場所に決めて書いてあるので、そこからこのフォルダへリンクを作る）
   （GitHub から SameBoy と rgbds を取ってきて bin/ を作る。Pillow と numpy も使う）
 
 ■ リリース用のファイルを作る
